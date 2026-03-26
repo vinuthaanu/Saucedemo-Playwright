@@ -26,7 +26,7 @@ let loginpage : LoginPage
     await productspage.addallproducttocart();
  })
  
- test.only ("validate specific produc added to cart", async ({page})=>
+ test.only ("validate specific product added to cart", async ({page})=>
  {
     console.log(productspage.constructor.toString());
     await productspage.addspecificproduct(producttocart);

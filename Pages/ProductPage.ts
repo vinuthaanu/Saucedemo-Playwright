@@ -101,6 +101,53 @@ async filterByNameAtoZ()
       
       }
     }
+
+    async clickcarticon()
+    {
+      await this.page.locator(productlocators.carticon).click();
+    }
+
+    async firstproductdetails()
+    {
+      const names= await this.page.locator(productlocators.productnames).first().textContent();
+      const description= await this.page.locator(productlocators.productdescription).first().textContent();
+      const price= await this.page.locator(productlocators.productprice).first().textContent();
+     
+      return{
+        name: names?.trim(),
+        description: description?.trim(),
+        price: price?.trim()
+      }
+    }
    
-      
+    async getallproductdetails()
+    {
+     const allnames= await this.page.locator(productlocators.productnames).allTextContents();
+      const alldescription= await this.page.locator(productlocators.productdescription).allTextContents();
+      const allprice= await this.page.locator(productlocators.productprice).allTextContents();
+
+      const allproducts= allnames.map((_,i)=>
+      ({
+           name : allnames[i].trim(),
+           description : alldescription[i].trim(),
+           price : allprice[i].trim()
+      }))
+
+        return allproducts;
+    } 
+    async getspecificproductdetails(productname : string [])
+    {
+      const allnames= await this.page.locator(productlocators.productnames).allTextContents();
+      const alldescription= await this.page.locator(productlocators.productdescription).allTextContents();
+      const allprice= await this.page.locator(productlocators.productprice).allTextContents();
+
+      const allproducts= allnames.map((_,i)=>
+      ({
+           name : allnames[i].trim(),
+           description : alldescription[i].trim(),
+           price : allprice[i].trim()
+      }))
+
+        return allproducts.filter(p=> productname.includes(p.name));
+    }
 }

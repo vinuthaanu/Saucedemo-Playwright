@@ -13,7 +13,8 @@ requestdemobutton : "button:has-text('Request a demo'):visible",
  filterNameAtoZ: "option[value='az']",
  filterNameZtoA: "option[value='za']",
 filterPriceLowtoHigh: "option[value='lohi']",
-filterPriceHightoLow: "option[value='hilo']"
+filterPriceHightoLow: "option[value='hilo']",
+carticon: ".shopping_cart_container"
 };
 console.log(productlocators.filtericon);
 //console.log(productlocators);
